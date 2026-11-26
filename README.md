@@ -23,11 +23,11 @@ you gave it (.docx stays .docx, LaTeX stays LaTeX; a PDF or pasted text comes ba
 
 ## Install
 
-Paste this into Claude Code:
+For a standalone skill, paste this into Claude Code:
 
 ```
 https://github.com/bradhjjo/hiring-panel-skill
-Install this skill, then confirm /hiring-panel works.
+Install skills/hiring-panel as a personal skill, then confirm /hiring-panel is available.
 ```
 
 Or as a plugin:
@@ -37,12 +37,20 @@ Or as a plugin:
 /plugin install hiring-panel-skill@hiring-panel-skill
 ```
 
-Or copy `skills/hiring-panel` into `~/.claude/skills/`. Open a new Claude Code session afterwards.
+To install the standalone skill manually, copy `skills/hiring-panel` into `~/.claude/skills/`. Open a new Claude Code session afterwards.
 
 ## Use
 
+If you installed the plugin, use its full command name. This example assumes you have a synthetic resume in the current directory.
+
 ```
-/hiring-panel ~/Documents/resume.pdf  Senior product designer at a fintech startup
+/hiring-panel-skill:hiring-panel ./synthetic-resume.md Senior product designer at a fictional startup
+```
+
+If you installed the standalone skill, use `/hiring-panel`.
+
+```
+/hiring-panel ./synthetic-resume.md Senior product designer at a fictional startup
 ```
 
 Paste the job posting after your resume for the sharpest read. One run is nine sub-agent calls and counts toward

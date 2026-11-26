@@ -96,7 +96,7 @@ class PackagingTest(unittest.TestCase):
         self.plugin = json.loads(read(".claude-plugin", "plugin.json"))
         self.market = json.loads(read(".claude-plugin", "marketplace.json"))
         self.readme = read("README.md")
-        _, self.meta = frontmatter(read("skills", "hiring-panel", "SKILL.md"))
+        self.skill, self.meta = frontmatter(read("skills", "hiring-panel", "SKILL.md"))
 
     def test_versions_match(self):
         citation = re.search(r'^version: "([^"]+)"', read("CITATION.cff"), re.M).group(1)
@@ -108,6 +108,12 @@ class PackagingTest(unittest.TestCase):
         self.assertIn(self.plugin["name"], names)
         install = f"/plugin install {self.plugin['name']}@{self.market['name']}"
         self.assertIn(install, self.readme)
+
+    def test_readme_shows_plugin_and_standalone_commands(self):
+        skill_name = self.skill["name"]
+        for command in (f"/{self.plugin['name']}:{skill_name}", f"/{skill_name}"):
+            with self.subTest(command=command):
+                self.assertRegex(self.readme, rf"(?m)^```\n{re.escape(command)}[ \t]+\S")
 
     def test_readme_sub_agent_count(self):
         # 1 screen + 1 hiring manager + 5 readers + 2 re-screens.
